@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Financial History and Statistics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#E3C934", // Extracted yellow
+                        secondary: "#1A1A1A", // Extracted black
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#121212",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1E1E1E",
+                        "text-light": "#1F2937",
+                        "text-dark": "#E5E7EB",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background-color: #475569;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark antialiased min-h-screen flex transition-colors duration-200">
+<aside class="w-64 bg-surface-light dark:bg-surface-dark border-r border-gray-200 dark:border-gray-800 hidden md:flex flex-col flex-shrink-0 fixed h-full z-10">
+<div class="h-16 flex items-center px-6 border-b border-gray-100 dark:border-gray-800">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-secondary font-bold text-xl">
+<span class="material-icons text-lg">account_balance_wallet</span>
+</div>
+<span class="font-bold text-lg tracking-tight">FinTrack</span>
+</div>
+</div>
+<nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 transition-colors" href="#">
+<span class="material-icons text-xl">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 transition-colors" href="#">
+<span class="material-icons text-xl">receipt_long</span>
+                Transactions
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg bg-primary/10 text-secondary dark:text-primary dark:bg-primary/20" href="#">
+<span class="material-icons text-xl">pie_chart</span>
+                Statistics
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 transition-colors" href="#">
+<span class="material-icons text-xl">savings</span>
+                Budgets
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 transition-colors" href="#">
+<span class="material-icons text-xl">folder_open</span>
+                Documents
+            </a>
+</nav>
+<div class="p-4 border-t border-gray-100 dark:border-gray-800">
+<a class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800 transition-colors" href="#">
+<span class="material-icons text-xl">settings</span>
+                Settings
+            </a>
+<div class="mt-4 flex items-center gap-3 px-3">
+<img alt="User Avatar" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIOgZx857WR4EzJGGpWg_a-p1OVcLTyTVAYo0Ublo4_lk3POUBTU3t9JSNRKyYdLcQ0ftDasPa3MlBbbPnCDWPNpRPQklKrBXbF2W0TmlinhygkGM8efyDThhsbcQNlfLNWgNexTvnp3KfGelIw9mW8Oikux2fsMwUuu7D2lPrOffZzAXeWkf5J96GiJiXDyQsDEKePzzNFlXCnNxVxhyyEjIRbNdYe75wZCguxeuH4Cu89O5LUuj3eyE0D0Lh3jL4B945HoyxRJo"/>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-medium truncate">Alex Doe</p>
+<p class="text-xs text-gray-400 truncate">Pro Member</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 md:ml-64 p-8">
+<header class="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="text-2xl font-bold text-gray-900 dark:text-white">Financial Statistics</h1>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Track your expenses and income patterns.</p>
+</div>
+<div class="flex items-center gap-3 bg-white dark:bg-surface-dark p-1.5 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 transition-colors">
+<span class="material-icons text-sm">chevron_left</span>
+</button>
+<div class="flex items-center gap-2 px-2">
+<span class="material-icons text-gray-400 text-lg">calendar_today</span>
+<span class="text-sm font-semibold whitespace-nowrap">October 2023</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 dark:text-gray-400 transition-colors">
+<span class="material-icons text-sm">chevron_right</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 rounded-lg transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons">brightness_4</span>
+</button>
+<div class="relative group">
+<button class="flex items-center gap-2 bg-secondary hover:bg-gray-900 text-white dark:bg-primary dark:text-secondary dark:hover:bg-yellow-400 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors shadow-lg shadow-gray-200 dark:shadow-none">
+<span class="material-icons text-lg">download</span>
+                        Download Report
+                    </button>
+<div class="absolute right-0 top-full mt-2 w-48 bg-white dark:bg-surface-dark rounded-lg shadow-xl border border-gray-100 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all transform origin-top-right z-20">
+<a class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 first:rounded-t-lg" href="#">Export as PDF</a>
+<a class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 last:rounded-b-lg" href="#">Export as CSV</a>
+</div>
+</div>
+</div>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 w-24 h-24 bg-primary/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+<div class="relative">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Income</p>
+<h3 class="text-3xl font-bold mt-2 text-gray-900 dark:text-white">$8,240.00</h3>
+<div class="flex items-center gap-1 mt-2 text-sm text-green-600 dark:text-green-400">
+<span class="material-icons text-sm">trending_up</span>
+<span>+12.5%</span>
+<span class="text-gray-400 dark:text-gray-500 ml-1">vs last month</span>
+</div>
+</div>
+</div>
+<div class="bg-secondary text-white p-6 rounded-2xl shadow-lg shadow-gray-300 dark:shadow-none relative overflow-hidden">
+<div class="absolute right-0 top-0 w-32 h-32 bg-primary/20 rounded-full -mr-10 -mt-10 blur-xl"></div>
+<div class="relative">
+<p class="text-sm font-medium text-gray-300">Total Expenses</p>
+<h3 class="text-3xl font-bold mt-2">$3,450.50</h3>
+<div class="flex items-center gap-1 mt-2 text-sm text-primary">
+<span class="material-icons text-sm">trending_down</span>
+<span>-2.3%</span>
+<span class="text-gray-400 ml-1">vs last month</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 w-24 h-24 bg-green-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+<div class="relative">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Net Savings</p>
+<h3 class="text-3xl font-bold mt-2 text-gray-900 dark:text-white">$4,789.50</h3>
+<div class="w-full bg-gray-100 dark:bg-gray-700 h-1.5 rounded-full mt-4 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 58%"></div>
+</div>
+<p class="text-xs text-gray-400 mt-2">58% of goal reached</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-1 bg-surface-light dark:bg-surface-dark rounded-2xl border border-gray-200 dark:border-gray-800 p-6 shadow-sm flex flex-col">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white mb-6">Expense Distribution</h3>
+<div class="relative flex-1 flex items-center justify-center min-h-[300px]">
+<canvas height="300" id="expenseChart" width="300"></canvas>
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<span class="text-3xl font-bold text-gray-900 dark:text-white">60%</span>
+<span class="text-xs font-medium text-gray-500 uppercase tracking-wide">Food &amp; Dining</span>
+</div>
+</div>
+<div class="mt-6 flex justify-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-xs font-medium text-gray-600 dark:text-gray-400">Food</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary dark:bg-gray-600"></span>
+<span class="text-xs font-medium text-gray-600 dark:text-gray-400">Transport</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-500"></span>
+<span class="text-xs font-medium text-gray-600 dark:text-gray-400">Others</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-2 bg-surface-light dark:bg-surface-dark rounded-2xl border border-gray-200 dark:border-gray-800 p-6 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white">Category Breakdown</h3>
+<button class="text-sm text-primary font-medium hover:underline">View All</button>
+</div>
+<div class="space-y-6">
+<div class="group">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center text-yellow-600 dark:text-yellow-400">
+<span class="material-icons text-xl">restaurant</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-gray-900 dark:text-white">Food &amp; Dining</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400">124 Transactions</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block text-sm font-bold text-gray-900 dark:text-white">$2,070.30</span>
+<span class="block text-xs text-gray-400">60% of total</span>
+</div>
+</div>
+<div class="w-full bg-gray-100 dark:bg-gray-700 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-1000 ease-out w-[60%]"></div>
+</div>
+</div>
+<div class="group">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300">
+<span class="material-icons text-xl">directions_car</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-gray-900 dark:text-white">Transportation</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400">45 Transactions</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block text-sm font-bold text-gray-900 dark:text-white">$690.10</span>
+<span class="block text-xs text-gray-400">20% of total</span>
+</div>
+</div>
+<div class="w-full bg-gray-100 dark:bg-gray-700 h-2 rounded-full overflow-hidden">
+<div class="bg-secondary dark:bg-gray-500 h-full rounded-full transition-all duration-1000 ease-out w-[20%]"></div>
+</div>
+</div>
+<div class="group">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300">
+<span class="material-icons text-xl">shopping_bag</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-gray-900 dark:text-white">Shopping</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400">18 Transactions</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block text-sm font-bold text-gray-900 dark:text-white">$345.05</span>
+<span class="block text-xs text-gray-400">10% of total</span>
+</div>
+</div>
+<div class="w-full bg-gray-100 dark:bg-gray-700 h-2 rounded-full overflow-hidden">
+<div class="bg-gray-400 dark:bg-gray-600 h-full rounded-full transition-all duration-1000 ease-out w-[10%]"></div>
+</div>
+</div>
+<div class="group">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300">
+<span class="material-icons text-xl">home</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-gray-900 dark:text-white">Utilities &amp; Rent</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400">5 Transactions</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block text-sm font-bold text-gray-900 dark:text-white">$172.50</span>
+<span class="block text-xs text-gray-400">5% of total</span>
+</div>
+</div>
+<div class="w-full bg-gray-100 dark:bg-gray-700 h-2 rounded-full overflow-hidden">
+<div class="bg-gray-300 dark:bg-gray-700 h-full rounded-full transition-all duration-1000 ease-out w-[5%]"></div>
+</div>
+</div>
+<div class="group">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300">
+<span class="material-icons text-xl">movie</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-gray-900 dark:text-white">Entertainment</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400">8 Transactions</p>
+</div>
+</div>
+<div class="text-right">
+<span class="block text-sm font-bold text-gray-900 dark:text-white">$172.55</span>
+<span class="block text-xs text-gray-400">5% of total</span>
+</div>
+</div>
+<div class="w-full bg-gray-100 dark:bg-gray-700 h-2 rounded-full overflow-hidden">
+<div class="bg-gray-200 dark:bg-gray-800 h-full rounded-full transition-all duration-1000 ease-out w-[5%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Chart Configuration
+        const ctx = document.getElementById('expenseChart').getContext('2d');
+        const expenseChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Food', 'Transport', 'Shopping', 'Utilities', 'Entertainment'],
+                datasets: [{
+                    data: [60, 20, 10, 5, 5],
+                    backgroundColor: [
+                        '#E3C934', // Primary
+                        '#1A1A1A', // Secondary
+                        '#9CA3AF', // Gray 400
+                        '#D1D5DB', // Gray 300
+                        '#E5E7EB'  // Gray 200
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '75%', // Thinner donut
+                plugins: {
+                    legend: {
+                        display: false // We built a custom legend
+                    },
+                    tooltip: {
+                        backgroundColor: '#1A1A1A',
+                        titleColor: '#E3C934',
+                        bodyColor: '#FFFFFF',
+                        padding: 12,
+                        cornerRadius: 8,
+                        displayColors: false,
+                    }
+                }
+            }
+        });
+        // Simple dark mode chart updater (Chart.js doesn't auto-update colors)
+        const updateChartColors = () => {
+             const isDark = document.documentElement.classList.contains('dark');
+             if(isDark) {
+                 expenseChart.data.datasets[0].backgroundColor = [
+                    '#E3C934', 
+                    '#4B5563', // Lighter black for visibility on dark
+                    '#6B7280', 
+                    '#374151', 
+                    '#1F2937'
+                 ];
+             } else {
+                 expenseChart.data.datasets[0].backgroundColor = [
+                    '#E3C934', 
+                    '#1A1A1A', 
+                    '#9CA3AF', 
+                    '#D1D5DB', 
+                    '#E5E7EB'
+                 ];
+             }
+             expenseChart.update();
+        };
+        // Watch for class changes on html element
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.attributeName === "class") {
+                    updateChartColors();
+                }
+            });
+        });
+        observer.observe(document.documentElement, {attributes: true});
+        // Initial call
+        if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+             // document.documentElement.classList.add('dark'); // Optional: auto dark mode based on system
+             updateChartColors();
+        }
+    </script>
+
+</body></html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Finance Tracker Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#EAB308", // Yellow from image
+                        "primary-hover": "#CA8A04",
+                        secondary: "#18181B", // Black/Charcoal from image
+                        "background-light": "#F8F8F8", // Off-white from image
+                        "background-dark": "#0f0f11", // Darker background for dark mode
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1f1f23",
+                        "text-main-light": "#18181B",
+                        "text-main-dark": "#F3F4F6",
+                        "text-sub-light": "#71717A",
+                        "text-sub-dark": "#9CA3AF",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem", // 12px
+                        xl: "1rem", // 16px
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-sans text-text-main-light dark:text-text-main-dark antialiased transition-colors duration-200">
+<div class="flex h-screen overflow-hidden">
+<aside class="w-64 bg-secondary text-white hidden md:flex flex-col h-full shadow-xl z-20">
+<div class="p-6 flex items-center space-x-3">
+<div class="bg-primary rounded-lg p-2">
+<span class="material-icons-round text-secondary">account_balance_wallet</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight">FinTrack</h1>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-2">
+<a class="flex items-center px-4 py-3 bg-primary/20 text-primary rounded-xl transition-all group border-l-4 border-primary" href="#">
+<span class="material-icons-round mr-3">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-xl transition-all group" href="#">
+<span class="material-icons-round mr-3 group-hover:text-primary transition-colors">account_balance</span>
+<span class="font-medium">My Wallets</span>
+</a>
+<a class="flex items-center px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-xl transition-all group" href="#">
+<span class="material-icons-round mr-3 group-hover:text-primary transition-colors">receipt_long</span>
+<span class="font-medium">Transactions</span>
+</a>
+<a class="flex items-center px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-xl transition-all group" href="#">
+<span class="material-icons-round mr-3 group-hover:text-primary transition-colors">bar_chart</span>
+<span class="font-medium">Analytics</span>
+</a>
+<a class="flex items-center px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-xl transition-all group" href="#">
+<span class="material-icons-round mr-3 group-hover:text-primary transition-colors">sync</span>
+<span class="font-medium">Sync Status</span>
+</a>
+</nav>
+<div class="p-4 border-t border-gray-800">
+<a class="flex items-center px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-xl transition-all" href="#">
+<span class="material-icons-round mr-3">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+<div class="mt-4 flex items-center px-4 py-2 bg-gray-800 rounded-xl">
+<div class="h-8 w-8 rounded-full bg-primary flex items-center justify-center text-secondary font-bold mr-3">JD</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-semibold truncate">John Doe</p>
+<p class="text-xs text-gray-500 truncate">Pro Plan</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto relative">
+<header class="bg-card-light dark:bg-card-dark sticky top-0 z-10 px-8 py-5 flex justify-between items-center shadow-sm">
+<div>
+<h2 class="text-2xl font-bold text-text-main-light dark:text-text-main-dark">Dashboard Overview</h2>
+<p class="text-sm text-text-sub-light dark:text-text-sub-dark">Welcome back, here's what's happening today.</p>
+</div>
+<div class="flex items-center space-x-4">
+<div class="flex items-center text-xs font-medium px-3 py-1 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-full">
+<span class="material-icons-round text-sm mr-1">cloud_done</span>
+                        Synced just now
+                    </div>
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors relative">
+<span class="material-icons-round text-text-sub-light dark:text-text-sub-dark">notifications</span>
+<span class="absolute top-2 right-2 h-2 w-2 bg-red-500 rounded-full border border-white dark:border-gray-900"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons-round text-text-sub-light dark:text-text-sub-dark">dark_mode</span>
+</button>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-6 lg:col-span-4 bg-primary rounded-2xl p-6 shadow-lg transform transition hover:scale-[1.01] relative overflow-hidden group">
+<div class="absolute right-0 top-0 h-32 w-32 bg-white/10 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-white/20 transition-all"></div>
+<div class="relative z-10">
+<p class="text-secondary/70 font-semibold mb-1 text-sm uppercase tracking-wider">Total Balance</p>
+<h3 class="text-4xl font-extrabold text-secondary mb-4">$24,562.00</h3>
+<div class="flex items-center space-x-2">
+<span class="bg-secondary/10 text-secondary px-2 py-1 rounded-md text-xs font-bold flex items-center">
+<span class="material-icons-round text-sm mr-1">trending_up</span> +12.5%
+                                </span>
+<span class="text-secondary/60 text-xs">vs last month</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-3 lg:col-span-4 bg-card-light dark:bg-card-dark rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-text-sub-light dark:text-text-sub-dark text-sm font-medium">Monthly Income</p>
+<h4 class="text-2xl font-bold mt-1 text-text-main-light dark:text-text-main-dark">$5,240.50</h4>
+</div>
+<div class="h-10 w-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400">
+<span class="material-icons-round">arrow_downward</span>
+</div>
+</div>
+<div class="mt-4 w-full bg-gray-100 dark:bg-gray-800 rounded-full h-1.5 overflow-hidden">
+<div class="bg-green-500 h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<div class="md:col-span-3 lg:col-span-4 bg-card-light dark:bg-card-dark rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-text-sub-light dark:text-text-sub-dark text-sm font-medium">Monthly Expense</p>
+<h4 class="text-2xl font-bold mt-1 text-text-main-light dark:text-text-main-dark">$1,204.30</h4>
+</div>
+<div class="h-10 w-10 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600 dark:text-red-400">
+<span class="material-icons-round">arrow_upward</span>
+</div>
+</div>
+<div class="mt-4 w-full bg-gray-100 dark:bg-gray-800 rounded-full h-1.5 overflow-hidden">
+<div class="bg-red-500 h-1.5 rounded-full" style="width: 25%"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 bg-card-light dark:bg-card-dark rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-bold text-lg text-text-main-light dark:text-text-main-dark">7-Day Cashflow</h3>
+<select class="bg-background-light dark:bg-background-dark border-none text-sm rounded-lg px-3 py-1 focus:ring-2 focus:ring-primary text-text-sub-light dark:text-text-sub-dark font-medium cursor-pointer">
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+<option>This Year</option>
+</select>
+</div>
+<div class="relative h-64 w-full">
+<canvas id="cashflowChart"></canvas>
+</div>
+</div>
+<div class="lg:col-span-1 bg-card-light dark:bg-card-dark rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-bold text-lg text-text-main-light dark:text-text-main-dark">My Wallets</h3>
+<button class="text-primary hover:text-primary-hover text-sm font-semibold flex items-center">
+<span class="material-icons-round text-base mr-1">add</span> New
+                            </button>
+</div>
+<div class="space-y-4">
+<div class="p-4 rounded-xl border border-gray-100 dark:border-gray-700 bg-background-light dark:bg-background-dark/50 flex items-center justify-between group cursor-pointer hover:border-primary/50 transition-colors">
+<div class="flex items-center space-x-3">
+<div class="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-xs">BCA</div>
+<div>
+<p class="font-semibold text-text-main-light dark:text-text-main-dark">Main BCA</p>
+<p class="text-xs text-text-sub-light dark:text-text-sub-dark">**** 4589</p>
+</div>
+</div>
+<p class="font-bold text-text-main-light dark:text-text-main-dark">$12,450</p>
+</div>
+<div class="p-4 rounded-xl border border-gray-100 dark:border-gray-700 bg-background-light dark:bg-background-dark/50 flex items-center justify-between group cursor-pointer hover:border-primary/50 transition-colors">
+<div class="flex items-center space-x-3">
+<div class="h-10 w-10 rounded-full bg-green-500 flex items-center justify-center text-white font-bold">
+<span class="material-icons-round text-sm">payments</span>
+</div>
+<div>
+<p class="font-semibold text-text-main-light dark:text-text-main-dark">Cash</p>
+<p class="text-xs text-text-sub-light dark:text-text-sub-dark">Physical Wallet</p>
+</div>
+</div>
+<p class="font-bold text-text-main-light dark:text-text-main-dark">$320</p>
+</div>
+<div class="p-4 rounded-xl border border-gray-100 dark:border-gray-700 bg-background-light dark:bg-background-dark/50 flex items-center justify-between group cursor-pointer hover:border-primary/50 transition-colors">
+<div class="flex items-center space-x-3">
+<div class="h-10 w-10 rounded-full bg-cyan-500 flex items-center justify-center text-white font-bold text-xs">GP</div>
+<div>
+<p class="font-semibold text-text-main-light dark:text-text-main-dark">Gopay</p>
+<p class="text-xs text-text-sub-light dark:text-text-sub-dark">E-Wallet</p>
+</div>
+</div>
+<p class="font-bold text-text-main-light dark:text-text-main-dark">$850</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden">
+<div class="p-6 border-b border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<h3 class="font-bold text-lg text-text-main-light dark:text-text-main-dark">Recent Transactions</h3>
+<div class="flex space-x-2">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-icons-round text-gray-400 text-sm">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 border-none bg-background-light dark:bg-background-dark rounded-lg text-sm focus:ring-2 focus:ring-primary w-48 dark:text-white" placeholder="Search..." type="text"/>
+</div>
+<button class="flex items-center px-4 py-2 bg-background-light dark:bg-background-dark rounded-lg text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-text-sub-light dark:text-text-sub-dark">
+<span class="material-icons-round text-sm mr-2">filter_list</span> Filter
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background-light/50 dark:bg-background-dark/50 text-text-sub-light dark:text-text-sub-dark text-xs uppercase tracking-wider font-semibold">
+<th class="px-6 py-4">Transaction</th>
+<th class="px-6 py-4">Date</th>
+<th class="px-6 py-4">Category</th>
+<th class="px-6 py-4 text-center">Status</th>
+<th class="px-6 py-4 text-right">Amount</th>
+<th class="px-6 py-4 text-center">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="h-10 w-10 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mr-3">
+<span class="material-icons-round">shopping_bag</span>
+</div>
+<div>
+<p class="font-medium text-text-main-light dark:text-text-main-dark text-sm">Uniqlo Store</p>
+<p class="text-xs text-text-sub-light dark:text-text-sub-dark">BCA • **** 4589</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-text-sub-light dark:text-text-sub-dark">Oct 24, 2023 at 4:30 PM</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs font-medium text-gray-600 dark:text-gray-300">Clothing</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-400">
+                                            Synced
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right font-bold text-text-main-light dark:text-text-main-dark">-$45.00</td>
+<td class="px-6 py-4 text-center">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-icons-round text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="h-10 w-10 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex items-center justify-center mr-3">
+<span class="material-icons-round">fastfood</span>
+</div>
+<div>
+<p class="font-medium text-text-main-light dark:text-text-main-dark text-sm">Starbucks Coffee</p>
+<p class="text-xs text-text-sub-light dark:text-text-sub-dark">Cash</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-text-sub-light dark:text-text-sub-dark">Oct 24, 2023 at 8:15 AM</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs font-medium text-gray-600 dark:text-gray-300">Food &amp; Drink</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-400">
+                                            Pending
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right font-bold text-text-main-light dark:text-text-main-dark">-$6.50</td>
+<td class="px-6 py-4 text-center">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-icons-round text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="h-10 w-10 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center mr-3">
+<span class="material-icons-round">work</span>
+</div>
+<div>
+<p class="font-medium text-text-main-light dark:text-text-main-dark text-sm">Freelance Project</p>
+<p class="text-xs text-text-sub-light dark:text-text-sub-dark">BCA • **** 4589</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-text-sub-light dark:text-text-sub-dark">Oct 23, 2023 at 11:00 AM</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs font-medium text-gray-600 dark:text-gray-300">Income</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-400">
+                                            Synced
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right font-bold text-green-600 dark:text-green-400">+$1,200.00</td>
+<td class="px-6 py-4 text-center">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-icons-round text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="h-10 w-10 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center mr-3">
+<span class="material-icons-round">subscriptions</span>
+</div>
+<div>
+<p class="font-medium text-text-main-light dark:text-text-main-dark text-sm">Netflix</p>
+<p class="text-xs text-text-sub-light dark:text-text-sub-dark">Gopay</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-text-sub-light dark:text-text-sub-dark">Oct 22, 2023 at 9:00 PM</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs font-medium text-gray-600 dark:text-gray-300">Entertainment</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-400">
+                                            Error
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right font-bold text-text-main-light dark:text-text-main-dark">-$12.00</td>
+<td class="px-6 py-4 text-center">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-icons-round text-lg">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        const ctx = document.getElementById('cashflowChart').getContext('2d');
+        const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches || document.documentElement.classList.contains('dark');
+        // Simple config based on theme colors
+        const gridColor = isDarkMode ? '#374151' : '#E5E7EB';
+        const textColor = isDarkMode ? '#9CA3AF' : '#6B7280';
+        const gradientFill = ctx.createLinearGradient(0, 0, 0, 400);
+        gradientFill.addColorStop(0, 'rgba(234, 179, 8, 0.4)'); // Primary color fade
+        gradientFill.addColorStop(1, 'rgba(234, 179, 8, 0.0)');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Cashflow',
+                    data: [1200, 1900, 1400, 2200, 1800, 2800, 2400],
+                    borderColor: '#EAB308', // Primary color
+                    backgroundColor: gradientFill,
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#FFFFFF',
+                    pointBorderColor: '#EAB308',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: '#18181B',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        padding: 10,
+                        cornerRadius: 8,
+                        displayColors: false,
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(107, 114, 128, 0.1)',
+                            borderDash: [5, 5]
+                        },
+                        ticks: {
+                            color: '#9CA3AF',
+                            callback: function(value) {
+                                return '$' + value;
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#9CA3AF'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body></html>
